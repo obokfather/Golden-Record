@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════
+   골든레코드 Design System — Tailwind v4 Theme
+   ═══════════════════════════════════════════════ */
+
+@theme inline {
+  /* ── Brand Colors: Gold Palette ── */
+  --color-gold-100: #FFF9E6;
+  --color-gold-200: #FCE199;
+  --color-gold-300: #F2C94C;
+  --color-gold-400: #D4AF37;
+  --color-gold-500: #B58D22;
+  --color-gold-600: #8C6A14;
+  --color-gold-800: #4A3606;
+  --color-gold-900: #291D02;
+
+  /* ── Accent ── */
+  --color-rust: #C86A53;
+
+  /* ── Surfaces ── */
+  --color-bg-base: #070708;
+  --color-bg-surface: #121110;
+
+  /* ── Text ── */
+  --color-text-main: #FFFFFF;
+  --color-text-muted: #A09D96;
+
+  /* ── Fonts ── */
+  --font-sans: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-serif: 'Noto Serif KR', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* Pretendard loaded via @import at top */
+
+/* ── Base Reset ── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg-base);
+  color: var(--color-text-main);
+  font-family: var(--font-sans);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(circle at 75% 50%, rgba(139, 106, 20, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 25% 50%, rgba(212, 175, 55, 0.03) 0%, transparent 40%);
+  background-attachment: fixed;
+}
+
+/* ── Noise Overlay ── */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* ── Gold Gradient Text ── */
+.gold-gradient-text {
+  background: linear-gradient(to right, var(--color-gold-100), var(--color-gold-400), var(--color-gold-200));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Animations ── */
+@keyframes pulse-dot {
+  0% { box-shadow: 0 0 0 0 rgba(242, 201, 76, 0.4); }
+  70% { box-shadow: 0 0 0 6px rgba(242, 201, 76, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(242, 201, 76, 0); }
+}
+
+@keyframes rotate-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rotate-glare {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-halo {
+  0% { opacity: 0.5; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1.05); }
+}
+
+@keyframes flow-in {
+  0% {
+    transform: translate(-50%, -50%) translateZ(-600px) translateX(-500px) rotateY(20deg) rotateZ(-10deg);
+    opacity: 0;
+  }
+  20% { opacity: 0.8; }
+  45% {
+    transform: translate(-50%, -50%) translateZ(-100px) translateX(-80px) rotateY(10deg) rotateZ(0deg);
+    opacity: 1;
+    filter: grayscale(0%) sepia(0%) brightness(1.2);
+  }
+  50% {
+    transform: translate(-50%, -50%) translateZ(0) translateX(0) rotateY(0deg) scale(0.5);
+    opacity: 0;
+    filter: brightness(3);
+  }
+  100% {
+    transform: translate(-50%, -50%) translateZ(0) translateX(0) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes flow-out {
+  0% {
+    transform: translate(-50%, -50%) translateZ(0) translateX(0) scale(0.5);
+    opacity: 0;
+    filter: brightness(2) blur(10px);
+  }
+  5% { opacity: 1; filter: brightness(1) blur(0); }
+  50% {
+    transform: translate(-50%, -50%) translateZ(200px) translateX(150px) rotateY(-10deg) rotateZ(2deg);
+    opacity: 0.9;
+  }
+  90% { opacity: 0; }
+  100% {
+    transform: translate(-50%, -50%) translateZ(400px) translateX(300px) rotateY(-20deg) rotateZ(5deg);
+    opacity: 0;
+  }
+}
+
+@keyframes float-dust {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-100px) translateX(50px); opacity: 0; }
+}
+
+.animate-pulse-dot { animation: pulse-dot 2s infinite; }
+.animate-rotate-slow { animation: rotate-slow 30s linear infinite; }
+.animate-rotate-glare { animation: rotate-glare 4s linear infinite; }
+.animate-pulse-halo { animation: pulse-halo 4s ease-in-out infinite alternate; }
+.animate-float-dust { animation: float-dust 10s infinite linear; }
+
+.animate-flow-in { animation: flow-in 8s infinite linear; }
+.animate-flow-out { animation: flow-out 8s infinite linear; }
+
+/* ── CTA Button Shimmer ── */
+.cta-btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cta-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(212, 175, 55, 0.15) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.cta-btn::after {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: conic-gradient(transparent, rgba(242, 201, 76, 0.3), transparent 30%);
+  animation: rotate-glare 4s linear infinite;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.cta-btn:hover::before,
+.cta-btn:hover::after {
+  opacity: 1;
+}
+
+/* ── Corner Brackets ── */
+.corner-tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+.corner-tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+.corner-bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+.corner-br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+/* ── Core Ring Gradient ── */
+.core-ring-gradient {
+  background: conic-gradient(from 0deg,
+    var(--color-gold-800) 0deg, var(--color-gold-300) 45deg, var(--color-gold-100) 90deg,
+    var(--color-gold-400) 135deg, var(--color-gold-900) 180deg, var(--color-gold-300) 225deg,
+    var(--color-gold-100) 270deg, var(--color-gold-600) 315deg, var(--color-gold-800) 360deg);
+}
+
+/* ── Core Pattern ── */
+.core-pattern {
+  background-image:
+    repeating-conic-gradient(from 0deg, transparent 0deg 15deg, rgba(212, 175, 55, 0.03) 15deg 30deg),
+    repeating-radial-gradient(circle at center, transparent 0, transparent 20px, rgba(212, 175, 55, 0.05) 20px, rgba(212, 175, 55, 0.05) 21px);
+}
